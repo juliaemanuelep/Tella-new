@@ -16,8 +16,6 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      APP_VERSION_CODE: ${{ 183 + github.run_number }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
