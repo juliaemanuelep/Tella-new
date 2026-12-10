@@ -72,3 +72,11 @@ O workflow de CI deve executar `gradle :app:testDebugUnitTest` e `gradle :app:as
 - Validar que as configurações Firebase correspondem ao mesmo applicationId e projeto antigo.
 
 A Etapa 2 não será considerada concluída até o build e os testes passarem.
+
+## Implementação adicional — camada de domínio e legado
+- Modelo `TellaTitle`, `TellaEpisode` e `TellaLibraryStats` separado da interface.
+- Regras de biblioteca em funções independentes e cobertas por testes unitários.
+- `LegacyLibraryReader` lê as preferências antigas sem qualquer escrita, distingue ausência de dados e corrupção e tenta a cópia de recuperação apenas para leitura.
+- `TellaBackupCodec` mantém o formato de backup versão 1.
+- Contrato de repositório e casos de uso iniciais criados.
+- Nenhuma migração automática ou gravação foi ativada.
