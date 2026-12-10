@@ -20,14 +20,19 @@ class LegacyLibraryReader(private val context: Context) {
     fun read(): LegacyLibraryReadResult {
         val prefs = context.getSharedPreferences("tella_library", Context.MODE_PRIVATE)
         val primary = prefs.getString("titles", null)
-        if (primary.isNullOrBlank()) return LegacyLibraryReadResult.NotFound
-        parse(primary)?.let { return LegacyLibraryReadResult.Found(it, LegacyLibraryReadResult.Source.PRIMARY) }
+        if (!primary.isNullOrBlank()) {
+            parse(primary)?.let { return LegacyLibraryReadResult.Found(it, LegacyLibraryReadResult.Source.PRIMARY) }
+        }
 
         val recovery = prefs.getString("titles_recovery", null)
         if (!recovery.isNullOrBlank()) {
             parse(recovery)?.let { return LegacyLibraryReadResult.Found(it, LegacyLibraryReadResult.Source.RECOVERY) }
         }
-        return LegacyLibraryReadResult.Corrupt(primary, recovery)
+        return if (primary.isNullOrBlank() && recovery.isNullOrBlank()) {
+            LegacyLibraryReadResult.NotFound
+        } else {
+            LegacyLibraryReadResult.Corrupt(primary, recovery)
+        }
     }
 
     private fun parse(raw: String): List<TellaTitle>? = runCatching {
