@@ -61,7 +61,7 @@ class TellaLibraryRulesTest {
             TellaTitle(2, "Duna", 2021, "Ficção", "movie", "completed")
         )
         val stats = calculateLibraryStats(titles)
-        assertEquals(30, stats.estimatedHours / 1) // 900 minutes / 60
+        assertEquals(15, stats.estimatedHours) // 900 minutos / 60
         assertEquals(100, stats.completionPercent)
     }
 
